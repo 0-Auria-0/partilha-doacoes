@@ -15,6 +15,7 @@ const CampanhaDetalhe = lazy(() => import('./pages/CampanhaDetalhe'))
 const NovaDoacao = lazy(() => import('./pages/NovaDoacao'))
 const MinhasDoacoes = lazy(() => import('./pages/MinhasDoacoes'))
 const EditarDoacao = lazy(() => import('./pages/EditarDoacao'))
+const MeuPerfil = lazy(() => import('./pages/MeuPerfil'))
 const NaoEncontrada = lazy(() => import('./pages/NaoEncontrada'))
 const Instituicoes = lazy(() => import('./pages/admin/Instituicoes'))
 const CampanhasAdmin = lazy(() => import('./pages/admin/CampanhasAdmin'))
@@ -40,6 +41,7 @@ function App() {
             <Route path="campanhas/:id/doar" element={<NovaDoacao />} />
             <Route path="minhas-doacoes" element={<MinhasDoacoes />} />
             <Route path="minhas-doacoes/:id/editar" element={<EditarDoacao />} />
+            <Route path="perfil" element={<MeuPerfil />} />
 
             <Route path="admin" element={<RotaAdmin />}>
               <Route path="campanhas" element={<CampanhasAdmin />} />

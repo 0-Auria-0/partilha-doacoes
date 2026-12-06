@@ -143,8 +143,9 @@ code {
   gap: 1rem;
   font-size: 0.95rem;
 }
-.topo__usuario span { display: flex; flex-direction: column; line-height: 1.2; text-align: right; }
-.topo__usuario small { color: #b9cfc2; }
+.topo__menu .topo__perfil { display: flex; flex-direction: column; line-height: 1.2; text-align: right; border-radius: 10px; }
+.topo__usuario small { color: #b9cfc2; font-weight: 400; }
+.topo__menu .topo__perfil.active { background: rgba(255, 255, 255, 0.12); color: #fff; }
 
 .link-sair {
   background: none;
@@ -186,7 +187,7 @@ code {
     border-top: 1px solid rgba(245, 247, 242, 0.2);
     justify-content: space-between;
   }
-  .topo__usuario span { text-align: left; }
+  .topo__menu .topo__perfil { text-align: left; }
 }
 
 /* ---------- Botões ---------- */
@@ -641,3 +642,6 @@ code {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition: none !important; }
 }
+
+.form--perfil { max-width: 460px; }
+.campo input:disabled { background: #eef2ed; color: var(--cinza); }
