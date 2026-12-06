@@ -30,6 +30,7 @@ export function mensagemDeErro(erro) {
   if (texto.includes('Email not confirmed')) return 'Confirme seu e-mail pelo link que enviamos antes de entrar.'
   if (texto.includes('User already registered')) return 'Já existe uma conta com este e-mail.'
   if (texto.includes('Password should be')) return 'A senha precisa ter pelo menos 6 caracteres.'
+  if (texto.toLowerCase().includes('rate limit')) return 'Muitos cadastros em pouco tempo. Aguarde alguns minutos e tente de novo.'
   if (texto.includes('row-level security')) return 'Seu perfil não tem permissão para esta ação.'
   if (texto.includes('duplicate key') && texto.includes('documento')) return 'Já existe uma instituição com este CNPJ.'
   if (texto.includes('violates foreign key') || texto.includes('still referenced'))
