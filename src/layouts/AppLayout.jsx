@@ -50,10 +50,10 @@ function AppLayout() {
               </NavLink>
             ))}
             <div className="topo__usuario">
-              <span>
+              <NavLink to="/perfil" className="topo__perfil" onClick={() => setMenuAberto(false)} title="Meu perfil">
                 {perfil?.nome ?? '…'}
-                <small>{isAdmin ? 'Administrador' : 'Doador'}</small>
-              </span>
+                <small>{isAdmin ? 'Administrador' : 'Doador'} · editar</small>
+              </NavLink>
               <button type="button" className="link-sair" onClick={handleSair}>
                 Sair
               </button>

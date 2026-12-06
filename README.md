@@ -54,6 +54,7 @@ O script completo está em [`supabase/schema.sql`](supabase/schema.sql).
 | Cadastrar/editar/excluir instituições e campanhas | ❌ | ✅ |
 | Registrar doação | ✅ só em campanha **ativa, dentro do período**, em nome próprio e sem alimento vencido | ✅ |
 | Editar os itens da doação | ✅ só da própria doação **pendente** | ✅ |
+| Trocar o próprio nome (Meu perfil) | ✅ | ✅ |
 | Ver doações | Só as **próprias** | Todas, com o nome do doador |
 | Alterar status da doação | Só **cancelar** a própria pendente | Confirmar entrega, cancelar, reabrir |
 | Gerenciar usuários (tornar admin) | ❌ (bloqueado por gatilho no banco) | ✅ |
@@ -80,7 +81,7 @@ src/
 │   └── ...               # CampanhaCard, DoacaoTicket, ItensDoacaoForm,
 │                         # CampanhaForm, InstituicaoForm, Logo, TelaAcesso
 ├── pages/                # Login, Cadastro, Inicio, Campanhas, CampanhaDetalhe,
-│   └── admin/            # NovaDoacao, MinhasDoacoes, EditarDoacao | CampanhasAdmin,
+│   └── admin/            # NovaDoacao, MinhasDoacoes, EditarDoacao, MeuPerfil | CampanhasAdmin,
 │                         # Instituicoes, DoacoesAdmin, Usuarios
 └── styles/global.css     # Paleta, tipografia e layout responsivo
 ```
@@ -90,7 +91,7 @@ src/
 | Rota | Acesso |
 |---|---|
 | `/login`, `/cadastro` | Pública |
-| `/`, `/campanhas`, `/campanhas/:id`, `/campanhas/:id/doar`, `/minhas-doacoes`, `/minhas-doacoes/:id/editar` | Logado |
+| `/`, `/campanhas`, `/campanhas/:id`, `/campanhas/:id/doar`, `/minhas-doacoes`, `/minhas-doacoes/:id/editar`, `/perfil` | Logado |
 | `/admin/campanhas`, `/admin/instituicoes`, `/admin/doacoes`, `/admin/usuarios` | Só admin |
 
 **Desempenho:** as páginas são carregadas sob demanda com `React.lazy` + `Suspense` (o doador nunca baixa o código das telas de admin), e o `vite.config.js` separa React, Supabase e TanStack Query em arquivos próprios, que o navegador guarda em cache.
